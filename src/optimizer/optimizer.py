@@ -665,6 +665,14 @@ class Optimizer:
                 for t in self.time_steps:
                     preference += - self.variables['n'][t] * self.min_import_price * 5e-6 * (self.T - t)
 
+        # where export earns the same in several steps, feed in where the import price, the scarcity
+        # signal of the grid, is highest. Normalized to the price spread, a flat tariff adds nothing
+        spread = self.max_import_price - self.min_import_price
+        if spread > 0:
+            mean_import_price = np.mean(self.time_series.p_N)
+            preference += pulp.lpSum(self.variables['e'][t] * (self.time_series.p_N[t] - mean_import_price) / spread
+                                     for t in self.time_steps) * self.penalty_base * 1e-6
+
         # charging and discharging priorities
         for i, bat in enumerate(self.batteries):
             for t in self.time_steps:

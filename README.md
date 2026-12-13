@@ -46,6 +46,8 @@ The maximum is a single value out of the horizon, which leaves one gap: a load s
   <img alt="Charging plan with attenuate_grid_peaks: the battery refill spread over the solar window and the feed-in held to a flat 1 kW plateau" src="docs/img/example-peak-light.png">
 </picture>
 
+Feed-in has a quieter tie-breaker of its own, always on. Where the export price is the same in several steps, a fixed feed-in tariff for example, a battery that discharges into the grid does so in the steps with the highest import price, the scarcity signal of the grid, instead of the first ones. With a flat import tariff there is no signal and nothing changes.
+
 ## Hedging against forecast errors
 
 A schedule on the forecast alone is a bet that the forecast holds. When the solar falls short or the demand runs higher, a battery drained to its minimum overnight leaves the evening to the grid at the evening price. The optional `uncertainty` block makes that risk part of the cost.
